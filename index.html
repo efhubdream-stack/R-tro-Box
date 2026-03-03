@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROMFLIX - Boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo">ROMFLIX</a>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Rechercher un jeu..." onkeyup="rechercherJeu()">
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <div class="filters">
+                <button onclick="filtrerParConsole('all')">TOUT</button>
+                <button onclick="filtrerParConsole('ps2')">PS2</button>
+                <button onclick="filtrerParConsole('ps3')">PS3</button>
+                <button onclick="filtrerParConsole('neogeo')">NEOGEO</button>
+                <button onclick="filtrerParConsole('nintendo')">NINTENDO</button>
+            </div>
+            <div class="cart-btn" onclick="ouvrirRecapPanier()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 id="page-title">Tous les Jeux Disponibles</h1>
+        <div id="game-grid" class="game-row"></div>
+    </div>
+
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fermerModale()">&times;</span>
+            <div id="modal-banner" class="modal-banner"></div>
+            <div class="modal-details">
+                <h2 id="modal-title"></h2>
+                <p id="modal-desc"></p>
+                <h3 id="modal-price" style="color:#46d369;"></h3>
+                <div class="modal-actions">
+                    <button id="buy-now-btn" class="btn-direct">ACHETER DIRECTEMENT</button>
+                    <button id="add-to-cart-btn" class="btn-add">+ PANIER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-recap" class="cart-recap">
+        <div class="recap-header">
+            <h2>Mon Panier</h2>
+            <span onclick="fermerRecapPanier()" style="cursor:pointer; font-size:1.5rem;">&times;</span>
+        </div>
+        <div id="cart-items-list" class="cart-items-list">
+            </div>
+        <div class="recap-footer">
+            <div class="total-line">TOTAL: <span id="recap-total">0</span> CFA</div>
+            <button onclick="validerPanier()" class="btn-whatsapp">COMMANDER SUR WHATSAPP</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

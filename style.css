@@ -1,0 +1,273 @@
+:root {
+    --netflix-red: #E50914;
+    --netflix-black: #141414;
+    --netflix-grey: #181818;
+}
+
+body {
+    background-color: var(--netflix-black);
+    color: white;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation fixe */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 4%;
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    position: fixed;
+    top: 0; width: 92%;
+    z-index: 1000;
+}
+
+.logo { 
+    color: var(--netflix-red); 
+    font-size: 1.8rem; 
+    font-weight: bold; 
+    text-decoration: none; 
+}
+
+/* Conteneur principal plein écran */
+.container {
+    padding: 100px 2% 50px 2%;
+}
+
+h1 { font-size: 1.5rem; margin-left: 10px; color: #e5e5e5; }
+
+/* GRILLE : 8 colonnes sur PC / 2 sur Mobile */
+.game-row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr); /* 8 colonnes par défaut */
+    gap: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1400px) { .game-row { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 1100px) { .game-row { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 768px) { 
+    .game-row { grid-template-columns: repeat(2, 1fr); } /* 2 colonnes sur Mobile */
+    nav { width: 92%; padding: 10px 4%; }
+}
+
+/* Cartes Jeux (Style Netflix Poster) */
+.game-card {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #222;
+}
+
+.game-card img {
+    width: 100%;
+    aspect-ratio: 2/3; /* Format affiche verticale */
+    object-fit: cover;
+    display: block;
+}
+
+.game-card:hover {
+    transform: scale(1.08);
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.game-info-mini {
+    padding: 8px;
+    font-size: 0.7rem;
+    background: var(--netflix-grey);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Modale Netflix */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center;
+}
+
+.modal-content {
+    background: var(--netflix-grey);
+    width: 90%;
+    max-width: 800px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal-banner { 
+    width: 100%; 
+    height: 300px; 
+    background-size: cover; 
+    background-position: center;
+    position: relative;
+}
+
+.modal-details { padding: 30px; }
+
+.btn-buy {
+    background-color: var(--netflix-red);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-buy:hover { background-color: #ff0a16; }
+
+.close-modal {
+    position: absolute;
+    right: 20px; top: 15px;
+    color: white; font-size: 2rem; cursor: pointer; z-index: 10;
+}
+/* Barre de recherche style Netflix */
+.search-container {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid white;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+}
+
+#search-input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    width: 200px;
+    font-size: 0.9rem;
+    padding: 5px;
+}
+
+#search-input::placeholder { color: #888; }
+
+/* Animation pour mobile */
+@media (max-width: 768px) {
+    #search-input { width: 100px; }
+}
+/* Navigation Layout */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 2%;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Boutons de filtres */
+.filters button {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.filters button:hover {
+    background: var(--netflix-red);
+    border-color: var(--netflix-red);
+}
+
+/* Infos sous les images */
+.game-info-mini {
+    padding: 10px;
+    background: #181818;
+}
+
+.game-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.console-badge {
+    background: #333;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    color: var(--netflix-red);
+    font-weight: bold;
+}
+
+.price-tag {
+    font-size: 0.8rem;
+    color: #46d369; /* Vert pour le prix */
+}
+
+/* Panier bouton */
+.cart-btn {
+    background: var(--netflix-red);
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+/* Boutons de la modale */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.btn-direct {
+    background: white; color: black; border: none;
+    padding: 12px 20px; font-weight: bold; cursor: pointer; border-radius: 4px; flex: 2;
+}
+.btn-add {
+    background: rgba(255,255,255,0.1); color: white; border: 1px solid white;
+    padding: 12px 20px; font-weight: bold; cursor: pointer; border-radius: 4px; flex: 1;
+}
+
+/* Panneau Récapitulatif Panier */
+.cart-recap {
+    position: fixed; top: 0; right: -400px; width: 350px; height: 100%;
+    background: #141414; border-left: 1px solid #333; z-index: 3000;
+    transition: 0.4s; padding: 20px; display: flex; flex-direction: column;
+}
+.cart-recap.active { right: 0; }
+.recap-header { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 10px; }
+.cart-items-list { flex: 1; overflow-y: auto; padding: 20px 0; }
+.cart-item { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 15px; border-bottom: 1px solid #222; padding-bottom: 5px; }
+.btn-whatsapp {
+    background: #25D366; color: white; border: none; width: 100%;
+    padding: 15px; font-weight: bold; cursor: pointer; border-radius: 4px;
+}
+.total-line { font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; color: #46d369; }
+
+/* Correction mobile */
+@media (max-width: 768px) {
+    .cart-recap { width: 100%; right: -100%; }
+}

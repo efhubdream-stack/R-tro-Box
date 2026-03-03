@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROMFLIX - Catalogue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <a href="index.html" class="logo">ROMFLIX</a>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Titres, genres..." onkeyup="rechercherJeu()">
+            </div>
+        </div>
+        <div onclick="validerPanier()" style="cursor:pointer; font-weight:bold;">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 id="page-title">Nos Titres</h1>
+        <div id="game-grid" class="game-row">
+            </div>
+    </div>
+
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fermerModale()">&times;</span>
+            <div id="modal-banner" class="modal-banner"></div>
+            <div class="modal-details">
+                <h2 id="modal-title"></h2>
+                <p id="modal-desc"></p>
+                <h3 id="modal-price" style="color:var(--netflix-red);"></h3>
+                <button id="add-to-cart-btn" class="btn-buy">AJOUTER AU PANIER</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
